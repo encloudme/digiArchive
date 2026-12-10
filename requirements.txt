@@ -1,22 +1,29 @@
-# digiArchive v5.1.0 — Application & Test Suite Dependencies
+# digiArchive v5.4.0 — Application & Test Suite Dependencies
 # required when raw source code is used, for standalone binary files follow instructions during installation
 
 # Core GUI Framework
-PyQt6>=6.6.0
+# PyQt6>=6.6.0
+PySide6>=6.12.0
 
 # Automated Regression Test Harness
-pytest>=8.0.0
+pytest>=9.1.0
 
 # Hardware Probing & Disk Utilities
-psutil>=5.9.0
+psutil>=7.0.0
 
 # Report Generation & Webhook Sync
 openpyxl>=3.1.0
-requests>=2.31.0
+requests>=2.34.0
 
 pyqt6-sip>=13.13.0
 
 # QR generation
-pyotp>=2.9.0
-qrcode>=7.4.2
-django-qrcode
+pyotp>=2.10.0
+qrcode>=8.0
+django-qrcode>=0.3
+
+# --- Media Metadata Enrichment (FR-34) ---
+tinytag>=2.3.0
+pypdf>=7.2.0
+pillow>=13.0.0
+mutagen>=1.48.0

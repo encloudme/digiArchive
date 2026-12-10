@@ -1,6 +1,32 @@
 ### Changelog 
 All notable changes to the digiArchive project are documented in this file.
 
+#### \[v5.4.0] - 2026-12-09
+
+##### Added
+- **FR-35 Media Analytics & Summary Reports:** Added Sub-Tab 6 (`📈 Reports & Analytics`) in `src/vault_explorer_ui.py` with 6 asynchronous KPI cards and downloadable report table with `Last Run` tracking.
+- **VaultSummaryReporter (`src/reporting.py`):** Added `get_vault_kpi_summary()` and Excel/CSV generators for Camera, Audio, Video, Document, Master Executive Summary, and Raw CSV Dump saved to `.archive/summary_reports/` while preserving all `SyncReporter` and `CleanupReporter` methods.
+- **Developer SQL Toolkit:** Added `scripts/catalog_sql_workbench.py` (37 parameterized diagnostic SQL queries) and `scripts/benchmark_kpi_queries.py`.
+- **Release Documentation:** Added `RELEASE_NOTES_v5.4.0.md` and updated `README.md`, `DEV_NOTES.md`, `USER_GUIDE.md`, and `Requirements_for_v6.0.0.md`.
+
+##### Fixed
+- **Light Theme Inheritance (`src/app_styles.py`, `src/vault_explorer_ui.py`):** Fixed stray CSS brace in `ZINC_ALABASTER_STYLESHEET`, added `QMenu` and Metadata/KPI frame selectors across all 6 themes, and removed hardcoded dark inline overrides in File Metadata Explorer and Reports & Analytics.
+- **Table Header Visibility & Widths:** Fixed `QTableWidget` header clipping and widened `Output Type`, `Last Run`, and `Actions` columns in Sub-Tab 6.
+- **Linter & Test Hook Warnings:** Removed unused imports in `vault_explorer_ui.py`, `digiArchive.py`, and `reporting.py`; added missing `Union` import in `vault_explorer_ui.py`; restored `url` initialization in `conftest.py`.
+
+
+#### \[v5.3.0] - 2026-12-01
+
+### Added
+- **FR-34 Media Metadata Extraction & Enrichment (`7805ee7`):** Added `src/metadata_engine.py` with offline parsers for image EXIF (`Pillow`), audio ID3 tags (`tinytag`), and video container atoms; populated `asset_metadata`, backfilled `files.capture_date` and `files.mime_type`, and added `MetadataEnrichmentWorker`, `SingleMetadataEditDialog`, and `BulkEditMetadataDialog` in `src/vault_explorer_ui.py`. Added unit tests in `tests_suite/tests/test_metadata_engine.py` and updated `requirements.txt` and `scripts/module_requirements.py`.
+
+
+#### \[v5.2.0] - 2026-11-29
+
+### Added
+- **FR-33 Device Disaster Reconstruction & Manifest Engine (`31f8b9a`):** Added `src/restore_manifest.py` and updated `src/restore_ui.py` (`DisasterReconstructionWorker`) and `src/vault_explorer_ui.py` with historical device/folder discovery from `asset_inventory`, editable `.xlsx` restore manifest generation and parsing, pre-flight validation, 4 MB streaming copy with SHA-256 verification, and audit logging to `copy_manifest` and `file_decision_history`.
+- **Vault Explorer Filter Indicator & Reports Directory (`2bb175f`):** Added the top-bar active filter indicator and 1-click reset button (`btn_top_reset_filters`) in `src/vault_explorer_ui.py`, coordinated `refresh_all()` preserving active filters, and `.archive/vault_reports` directory resolution in `src/config.py`.
+
 #### \[5.1.0] - 2026-11-26
 ##### Added
 * **FR-32 Interactive Canonical Organization Engine:** Completed milestone v5.1.0 replacing rigid automated date-based path generators with user-directed vault governance.

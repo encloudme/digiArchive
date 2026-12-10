@@ -7,14 +7,14 @@
   <div style="display: flex; justify-content: center; align-items: center; gap: 20px; flex-wrap: wrap; margin: 20px 0;">
     <div> <img src="assets/icons/digiArchive.png" alt="App icon" width="80"> </div>
     <div style="text-align: left;">
-      <strong style="font-size: 22px;">digiArchive — Digital Archive & Metadata Manager (v5.1.0)</strong>
+      <strong style="font-size: 22px;">digiArchive — Digital Archive & Metadata Manager (v5.4.0)</strong>
     </div>
   </div>
   <br/>
 
 
 <!-- Badges -->
-[![Release](https://img.shields.io/badge/Release-v5.1.0-blue.svg)](https://github.com/encloudme/digiArchive/releases)
+[![Release](https://img.shields.io/badge/Release-v5.4.0-blue.svg)](https://github.com/encloudme/digiArchive/releases)
 [![Platform](https://img.shields.io/badge/Platform-Linux%20x86__64-orange.svg)](#-system-requirements)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![GUI](https://img.shields.io/badge/GUI-PySide6%20%7C%20Qt6-green.svg)](https://www.qt.io/)
@@ -40,10 +40,12 @@
 
 All operations follow non-destructive, transaction-safe protocols: source media is never modified during ingestion or hygiene scans, and administrative operations are gated by two-factor authentication (2FA) backed by the embedded `vault_security` database schema.
 
-- **Operational Reporting Parity (v5.1.0):** Native multi-tab Excel (`.xlsx`) and CSV audit reports for ingestion sessions.
-- **File Vault Explorer (FR-32):** Real-time directory navigation and metadata inspection for MASTER repository assets.
+- **Media Analytics & Summary Reports (v5.4.0 / FR-35):** 6 real-time KPI cards, downloadable Excel/CSV inventory reports in `.archive/summary_reports/`, and a 37-query developer SQL workbench (`scripts/catalog_sql_workbench.py`).
+- **Rich Media Metadata Enrichment (v5.3.0 / FR-34):** Offline EXIF, ID3, and video codec extraction with single-file and bulk metadata tag editors.
+- **Device Disaster Reconstruction (v5.2.0 / FR-33):** Editable `.xlsx` restore manifests with pre-flight validation and SHA-256 verified outbound device loading.
+- **File Vault Explorer (v5.1.0 / FR-32):** Real-time directory governance, 6-column file browser, paginated decision rollback, and multi-device SHA-256 lineage tracing.
 - **Asynchronous Ingestion Engine:** Multi-threaded execution (`qint64` typing, 4MB copy buffers, and 60-second SQLite busy timeouts) preventing desktop UI lockups.
-- **Collapsible Navigation Rail & Modern Themes:** 6 WCAG-compliant high-contrast Light and Dark desktop themes.
+- **Collapsible Navigation Rail & Modern Themes:** 6 WCAG-compliant high-contrast Light and Dark desktop themes (`app_styles.py`).
 ---
 
 #### 💻 System Requirements
@@ -191,7 +193,7 @@ Sensitive catalog maintenance (such as rolling back the SQLite catalog from a ho
 
 #### 📚 Documentation & Reference
 * 📖 **[Detailed User Guide](documents/USER_GUIDE.md)**: Full end-to-end operational handbook covering all tabs and workflows.
-* 📋 **[Release Notes](RELEASE_NOTES_v5.1.0.md)**: Feature breakdown, changelog, and migration notes for v5.1.0.
+* 📋 **[Release Notes](RELEASE_NOTES_v5.4.0.md)**: Feature breakdown, changelog, and migration notes for v5.4.0.
 * 🗒️ **[Change Log](CHANGELOG.md)**: Detailed version history.
 * 📜 **[Software License](LICENSE)**: Open-source MIT License terms.
 

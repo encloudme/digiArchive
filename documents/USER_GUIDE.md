@@ -1,4 +1,4 @@
-### 🏛️ digiArchive v5.1.0 — Detailed User Guide
+### 🏛️ digiArchive v5.4.0 — Detailed User Guide
 Welcome to the **digiArchive** user guide. This document provides step-by-step instructions for installing, configuring, operating, and maintaining your digital archive and metadata catalog.
 
 ---
@@ -19,7 +19,7 @@ Welcome to the **digiArchive** user guide. This document provides step-by-step i
     * [6.2 Running Ingestion & Sync Sweeps](#62-running-ingestion--sync-sweeps)
     * [6.3 Duplicate Resolution & Hygiene Sweeps](#63-duplicate-resolution--hygiene-sweeps)
     * [6.4 Catalog Hot-Backups & Point-in-Time Rollback](#64-catalog-hot-backups--point-in-time-rollback)
-7. [CLI Maintenance & Dev QR Utilities](#7-cli-maintenance--dev-qr-utilities)
+7. [CLI Maintenance & Dev QR Utilities](#7-cli-maintenance-sql-workbench--dev-qr-utilities)
 8. [Troubleshooting & Permission Fixes](#8-troubleshooting--permission-fixes)
 
 ---
@@ -139,23 +139,25 @@ sudo timedatectl set-ntp on
 ###### 5. User Interface Navigation
 digiArchive features a collapsible left-side navigation rail (expand 240px ↔ compact 68px via the **◀ / ☰ ** button):
 
-*   **📊 Welcome & Storage Overview (Index 0):** Master vault status, storage capacity gauge, and quick-action navigation cards.
-*   **📱 Devices & Hardware Discovery (Index 1):** Real-time category profile cards (PC, Tablet, Phone, USB) and physical hardware property inspector.
-*   **⚡ Ingestion & Delta Sync (Index 2):** Two-pass non-destructive ingestion engine, Donut throughput visualizer, and **Export Excel Report** session exporter.
-*   **🧹 Device Hygiene & Quarantine (Index 3):** Cache cleanup, temporary file removal, and survivor-guarded duplicate segregation into `_BIN/`.
-*   **⏪ Restore Points & Rollback (Index 4):** Point-in-time recovery of quarantined assets and 2FA-shielded master database rollback.
-*   **🏛️ File Vault Explorer (Index 5):** Interactive preservation and governance console. Contains four specialized sub-tabs:
-    1. **🗂️ Vault Folder Governance:** Set folder status (`CANONICAL`), add subfolders, rename directories, inspect three-state health badges, and bind canonical contracts.
-    2. **📄 File Browser & Operations:** Browse files in a 6-column grid with extension badges (`Ext`), filter by dynamic categories, inspect file metadata, view thumbnails, and execute bulk moves.
-    3. **📜 Decision & Move History:** Audit historical move and rename events from `file_decision_history`, filter records, export reports (`.xlsx`/`.csv`), and execute 1-click transactional rollbacks.
+*   **🗂️  Welcome Dashboard (Index 0):** Master vault status, storage capacity gauge, and quick-action navigation cards.
+*   **📱 Devices and Sources (Index 1):** Real-time category profile cards (PC, Tablet, Phone, USB) and physical hardware property inspector.
+*   **⚡ Ingestion Engine (Index 2):** Two-pass non-destructive ingestion engine, Donut throughput visualizer, and `Export Excel Report` session exporter.
+*   **🧹 Device Hygiene (Index 3):** Cache cleanup, temporary file removal, and survivor-guarded duplicate segregation into `_BIN/`.
+*   **⏪ Restore Points (Index 4):** Point-in-time recovery of quarantined assets and 2FA-shielded master database rollback.
+*   **📁 File Vault Explorer (Index 5):** Interactive preservation and governance console. Contains six specialized sub-tabs:
+    1. **🗂️ Vault Folder Governance:** Archive classification and control using folder status update (`CANONICAL`), add subfolders, rename directories, inspect three-state health badges, and bind canonical contracts in File Compliance and Navigation section.
+    2. **📄 File Browser & Operations:** Browse files in a 6-column grid with extension badges (`Ext`), filter by dynamic categories, inspect file metadata, view thumbnails, and execute bulk moves. Allows metadata enrichment for individual files selected or group of files using bulk action.
+    3. **📊 File Metadata Explorer:** Inspect individual canonical asset status, file identity and storage attributes. Media Format, codecs, audio tags, camera and EXIF metadate will be populated based on selected file extension type and applicability.
     4. **🧭 File Lineage:** Trace full multi-device lifecycle events by SHA-256 hash across six distinct stages, auto-detect clipboard hashes, and export executive audit reports.
-*   **⚙️ Settings & Database Operations (Index 6):** Vault path configuration, license terms, automated GFS crontab scheduling, and diagnostic logs.
+    5. **📜 Decision & Move History:** Audit historical move and rename events from `file_decision_history`, filter records, export reports (`.xlsx`/`.csv`), and execute 1-click transactional rollbacks.
+    6. **📈 Reports & Analytics:** Real-time dashboard having analytical metrics aggregated across metadata records, and downloadable summary reports. 
+*   **⚙️ Settings (Index 6):** Vault path configuration, license terms, automated GFS crontab scheduling, Database operations, backup health status and diagnostic logs.
 
 ---
 
 #### 6. Core Workflows
 
-##### 6.1 Device Onboarding & Hardware Discovery
+###### 6.1 Device Onboarding & Hardware Discovery
 1. Connect your source device (Android smartphone, tablet, USB storage drive, or external HDD) via USB.
 2. Navigate to **📱 Devices & Sources**.
 3. Click **"🔄 Refresh & Check Connected Hardware"**.
@@ -163,7 +165,7 @@ digiArchive features a collapsible left-side navigation rail (expand 240px ↔ c
     * Select whether to associate the hardware with an existing profile or onboard it as a new device.
     * Provide an intuitive device label (e.g., Samsung Galaxy Tab S8, SanDisk 1TB SSD).
 
-##### 6.2 Running Ingestion & Sync Sweeps
+###### 6.2 Running Ingestion & Sync Sweeps
 1. Navigate to **⚡ Ingestion Engine**.
 2. Select your target **Source Device** from the dropdown menu.
 3. Choose the directories to ingest (e.g., `/sdcard/DCIM`, `/sdcard/Pictures`).
@@ -174,13 +176,13 @@ digiArchive features a collapsible left-side navigation rail (expand 240px ↔ c
     * Occurrences are recorded in `asset_inventory` and linked to master files in `asset_map`.
     * Source devices are accessed in read-only mode and are never modified.
 
-##### 6.3 Duplicate Resolution & Hygiene Sweeps
+###### 6.3 Duplicate Resolution & Hygiene Sweeps
 1. Navigate to **🧹 Device Hygiene**.
 2. Select **"Scan for Duplicates"**.
 3. The scanner displays duplicate groups where multiple devices hold identical SHA-256 assets.
 4. Choose an action policy (`KEEP_ONE`, `KEEP_ALL`, or `QUARANTINE`) and apply. Quarantined assets are moved transactionally to `_BIN/` with full rollback logging.
 
-##### 6.4 Catalog Hot-Backups & Point-in-Time Rollback
+###### 6.4 Catalog Hot-Backups & Point-in-Time Rollback
 1. Navigate to **⚙️ Settings** → **Database & Operations**.
 2. **Create Manual Snapshot**: Enter a descriptive tag (e.g., `pre_sync_backup`) and click **"💾 Run Manual Backup"**.
 3. **Restore Snapshot**:
@@ -189,7 +191,7 @@ digiArchive features a collapsible left-side navigation rail (expand 240px ↔ c
     * Click **"🔄 Restore Selected Snapshot"**.
     * Enter your 6-digit mobile 2FA TOTP code to confirm the database rollback.
 
-###### 6.5 Mastering the File Vault Explorer Subsystem (v5.1.0)
+###### 6.5 Mastering the File Vault Explorer Subsystem (v5.4.0)
 
 Navigate to **🏛️ File Vault Explorer (Index 5)** on the left navigation rail.
 
@@ -264,7 +266,19 @@ Navigate to **🏛️ File Vault Explorer (Index 5)** on the left navigation rai
 
 ---
 
-#### 7. CLI Maintenance & Dev QR Utilities
+###### 6.5.5 Sub-Tab 3: File Metadata Explorer & Batch Enrichment (FR-34)
+1. Switch to **📊 File Metadata Explorer** or click **📊 View Detailed Metadata** in Sub-Tab 2.
+2. Inspect File Identity, Camera EXIF, and Media/Audio tags.
+3. Click **🚀 Run Batch Metadata Enrichment** to populate `asset_metadata` for all canonical assets in the background.
+4. Use **✏️ Edit Metadata Tags** (single file) or **🎵 Bulk Edit Media Tags** (checked files) to update Title, Artist, Album, Composer, Genre, and Capture Date.
+
+###### 6.5.6 Sub-Tab 6: Reports & Analytics Dashboard (FR-35)
+1. Switch to **📈 Reports & Analytics**.
+2. Review the 6 KPI cards (Camera & Hardware, Audio Genres, Video Resolution, Document Archive, Capture Timeline, and Storage Volume).
+3. Click **📥 Generate & Download** on any report row or **⚡ Generate All Reports** to save formatted `.xlsx` / `.csv` files into `.archive/summary_reports/`.
+4. Click **📂 Open summary_reports/ Folder** to inspect the exported files.
+
+#### 7. CLI Maintenance, SQL Workbench & Dev QR Utilities
 
 ##### 7.1 Automated GFS Backups via Cron
 Enable automated background hot-backups via **Settings** → **5.4 Automated Catalog Synchronization**, or configure a standard crontab job:
@@ -295,4 +309,4 @@ Ensure that custom maintenance scripts execute multi-statement SQL via `conn.exe
 
 ---
 
-*digiArchive v5.1.0 — Preserving Digital Heritage with Cryptographic Fixity*
+*digiArchive v5.4.0 — Preserving Digital Heritage with Cryptographic Fixity*
